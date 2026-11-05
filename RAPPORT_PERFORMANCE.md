@@ -36,6 +36,10 @@ place. Les utilisateurs consultent `GET /book/...` puis envoient le formulaire
 - Taux d'échec HTTP Locust : **0 %**.
 - Le rapport HTML, le fichier d'historique et les CSV sont produits par la même
   campagne de 30 secondes.
+- Le résumé HTML/console compte 256 requêtes, soit deux `POST /showSummary`
+  de plus que l'agrégat CSV (254), enregistrées après le dernier relevé
+  périodique. Le tableau ci-dessus reprend l'agrégat CSV ; aucun de ces deux
+  relevés tardifs n'a échoué.
 
 Les résultats bruts sont conservés dans `reports/locust_stats.csv` et
 `reports/locust_stats_history.csv`. Le rapport Locust HTML est dans

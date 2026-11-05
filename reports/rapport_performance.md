@@ -28,6 +28,11 @@ tableau public et le parcours de réservation (`GET /book/...` puis
 
 Débit moyen : **8,69 requêtes/s**. Taux d'échec HTTP Locust : **0 %**.
 
+Le résumé HTML/console compte 256 requêtes, soit deux `POST /showSummary` de
+plus que l'agrégat CSV (254), enregistrées après le dernier relevé périodique.
+Les chiffres du tableau reprennent l'agrégat CSV ; aucun des deux relevés
+tardifs n'a échoué.
+
 ## Analyse et limites
 
 Les temps observés sont inférieurs aux seuils de plusieurs secondes indiqués
