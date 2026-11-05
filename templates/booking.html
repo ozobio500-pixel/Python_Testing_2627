@@ -1,17 +1,68 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Booking for {{competition['name']}} || GUDLFT</title>
-</head>
-<body>
-    <h2>{{competition['name']}}</h2>
-    Places available: {{competition['numberOfPlaces']}}
-    <form action="/purchasePlaces" method="post">
-        <input type="hidden" name="club" value="{{club['name']}}">
-        <input type="hidden" name="competition" value="{{competition['name']}}">
-        <label for="places">How many places?</label><input type="number" name="places" id=""/>
-        <button type="submit">Book</button>
-    </form>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Booking for {{ competition['name'] }} | GUDLFT{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-xl-6">
+        <div class="card panel-card">
+            <div class="card-body p-4 p-md-5">
+                <p class="text-uppercase text-muted small fw-semibold mb-1">
+                    New booking
+                </p>
+                <h1 class="h2 fw-bold mb-3">{{ competition['name'] }}</h1>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6">
+                        <div class="rounded-3 bg-light p-3 h-100">
+                            <div class="text-muted small text-uppercase fw-semibold">
+                                Date
+                            </div>
+                            <div class="fw-semibold">{{ competition['date'] }}</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="rounded-3 bg-light p-3 h-100">
+                            <div class="text-muted small text-uppercase fw-semibold">
+                                Places available
+                            </div>
+                            <div class="fw-semibold">
+                                {{ competition['numberOfPlaces'] }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form action="{{ url_for('purchasePlaces') }}" method="post">
+                    <input type="hidden" name="club" value="{{ club['name'] }}">
+                    <input type="hidden" name="competition"
+                           value="{{ competition['name'] }}">
+
+                    <div class="mb-4">
+                        <label for="places" class="form-label fw-semibold">
+                            How many places?
+                        </label>
+                        <input type="number" name="places" id="places"
+                               class="form-control form-control-lg"
+                               min="1" max="{{ max_places }}" value="1" required>
+                        <div class="form-text">
+                            Maximum {{ max_places }} places per club for each
+                            competition. Your balance: {{ club['points'] }} points.
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            Book
+                        </button>
+                        <a href="{{ url_for('index') }}"
+                           class="btn btn-outline-secondary">
+                            Back to home
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

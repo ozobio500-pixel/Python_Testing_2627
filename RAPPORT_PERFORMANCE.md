@@ -4,8 +4,8 @@ Date d'exécution : 5 novembre 2026
 
 ## 1. Objectif
 
-Mesurer les temps de réponse des routes d'accueil, de connexion et du tableau
-public des points sous une charge légère sur le serveur de développement Flask.
+Mesurer les temps de réponse du parcours de connexion, du classement public et
+de réservation sous une charge légère sur le serveur de développement Flask.
 
 ## 2. Environnement et paramètres
 
@@ -17,23 +17,25 @@ public des points sous une charge légère sur le serveur de développement Flas
 
 ## 3. Scénario
 
-Le scénario Locust pondère les tâches avec les poids 3:1:1 : accueil, connexion
-avec `john@simplylift.co` et consultation du classement. Cela vise une
-répartition respective de 60 %, 20 % et 20 % ; la répartition réellement
-observée dépend de la durée et des temps d'attente des utilisateurs.
+Le scénario choisit aléatoirement un email de club et pondère les tâches pour
+la consultation des compétitions, du classement public et la réservation d'une
+place. Les utilisateurs consultent `GET /book/...` puis envoient le formulaire
+à `POST /purchasePlaces`.
 
 ## 4. Résultats
 
 | Route | Requêtes | Échecs | Médiane | Moyenne | p95 | Maximum |
 |---|---:|---:|---:|---:|---:|---:|
-| `GET /` | 89 | 0 | 7 ms | 8,30 ms | 13 ms | 20,94 ms |
-| `POST /showSummary` | 20 | 0 | 8 ms | 9,66 ms | 23 ms | 22,80 ms |
-| `GET /points` | 30 | 0 | 9 ms | 10,21 ms | 15 ms | 42,97 ms |
-| **Total** | **139** | **0** | **8 ms** | **8,91 ms** | **15 ms** | **42,97 ms** |
+| `POST /showSummary` | 142 | 0 | 11 ms | 11,70 ms | 22 ms | 40,27 ms |
+| `GET /book/[competition]/[club]` | 30 | 0 | 9 ms | 9,65 ms | 16 ms | 27,67 ms |
+| `POST /purchasePlaces` | 30 | 0 | 8 ms | 8,77 ms | 15 ms | 17,18 ms |
+| `GET /points` | 52 | 0 | 8 ms | 8,24 ms | 16 ms | 19,82 ms |
+| **Total** | **254** | **0** | **9 ms** | **10,40 ms** | **20 ms** | **40,27 ms** |
 
-- Débit moyen : **4,76 requêtes/s**.
+- Débit moyen : **8,69 requêtes/s**.
 - Taux d'échec HTTP Locust : **0 %**.
-- Répartition observée : accueil 64,0 %, connexion 14,4 %, classement 21,6 %.
+- Le rapport HTML, le fichier d'historique et les CSV sont produits par la même
+  campagne de 30 secondes.
 
 Les résultats bruts sont conservés dans `reports/locust_stats.csv` et
 `reports/locust_stats_history.csv`. Le rapport Locust HTML est dans
@@ -42,12 +44,11 @@ aucun incident.
 
 ## 5. Analyse et limites
 
-Les temps mesurés pour les trois routes sont très inférieurs aux seuils de
-plusieurs secondes du guide fonctionnel. Cette campagne ne teste pas le POST de
-réservation : elle ne permet donc pas de conclure sur le temps de mise à jour
-des points et des places. Les résultats proviennent du serveur Flask de
-développement sur une seule machine ; ils ne constituent pas une mesure de
-capacité de production. Les caractéristiques CPU/RAM n'ont pas été relevées.
+Les temps mesurés pour les routes testées sont très inférieurs aux seuils de
+plusieurs secondes du guide fonctionnel. Les résultats proviennent du serveur
+Flask de développement sur une seule machine ; ils ne constituent pas une
+mesure de capacité de production. Les caractéristiques CPU/RAM n'ont pas été
+relevées.
 
 ## 6. Recommandations
 

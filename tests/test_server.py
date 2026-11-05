@@ -37,7 +37,7 @@ def test_login_valid_email(client):
     club = loadClubs()[0]
     r = client.post('/showSummary', data={'email': club['email']})
     assert r.status_code == 200
-    assert club['name'].encode() in r.data
+    assert club['email'].encode() in r.data
 
 
 def test_purchase_valid(client):

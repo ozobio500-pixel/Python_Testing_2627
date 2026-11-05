@@ -22,7 +22,7 @@ installé dans le dossier parent du projet.
 
 ## Résultats
 
-- **19 tests réussis, 0 échec**
+- **63 tests réussis, 0 échec**
 - **Couverture de `server.py` : 100 % (96 instructions)**
 - **flake8 : aucune erreur** pour `server.py` et `tests/`
 
@@ -35,8 +35,8 @@ installé dans le dossier parent du projet.
 - Limite de 12 places et vérification du solde de points et des places restantes.
 - Accès à une compétition avec un club ou un nom de compétition inconnu.
 - Accès direct à une compétition disponible, passée ou complète.
+- Réservations avec un club ou une compétition inconnus.
 - Consultation de `/points` et déconnexion via `/logout`.
-- Réservation avec un club ou une compétition inconnus.
 
 ## Commandes de validation
 

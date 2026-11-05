@@ -25,6 +25,7 @@ app.secret_key = 'something_special'
 competitions = loadCompetitions()
 clubs = loadClubs()
 
+# Places déjà réservées : {(nom_competition, nom_club): nombre_de_places}
 bookings = {}
 
 
@@ -108,6 +109,7 @@ def purchasePlaces():
         flash("Something went wrong-please try again")
         return redirect(url_for('index'))
 
+    # Validation du nombre de places
     try:
         placesRequired = int(request.form.get('places', ''))
     except ValueError:
@@ -138,6 +140,7 @@ def purchasePlaces():
         flash("Not enough places available in this competition.")
         return render_welcome(club)
 
+    # Réservation valide : on met à jour places, points et compteur
     competition['numberOfPlaces'] = (
         int(competition['numberOfPlaces']) - placesRequired
     )
