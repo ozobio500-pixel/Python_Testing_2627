@@ -1,6 +1,6 @@
 # Rapport de tests — GUDLFT
 
-Date : 05/11/2026
+Date : 04/11/2026
 
 ## Environnement
 
@@ -16,10 +16,10 @@ Date : 05/11/2026
 ## Résultat global
 
 ```
-63 passed
+45 passed in 0.52s
 ```
 
-- Tests exécutés : 63
+- Tests exécutés : 45
 - Échecs : 0
 - Couverture de `server.py` : **100 %** (96 instructions, 0 non couverte)
 - Objectif demandé : au moins 60 %
@@ -55,7 +55,7 @@ réservations avant chaque test, ce qui garantit l'isolation des tests.
 | BUG-04 | Réservation supérieure au solde de points : refusée | Validé |
 | BUG-05 | Plus de 12 places sur une réservation ou en cumulé : refusée ; 12 exactement : accepté | Validé |
 | BUG-06 | Accès direct ou réservation sur une compétition passée : bloqué, lien masqué | Validé |
-| Cas supplémentaire | Accès direct à une compétition complète : formulaire bloqué | Validé |
+| Cas supplémentaire | Accès direct à une compétition complète : formulaire de réservation bloqué | Validé |
 
 Cas limites supplémentaires couverts : nombre de places vide, non numérique,
 nul ou négatif, club inconnu, compétition inconnue, compétition complète.
@@ -71,13 +71,13 @@ connexion et la page d'accueil après connexion.
 
 ```powershell
 # Tests
-..\venv\Scripts\python.exe -m pytest
+.\venv\Scripts\python.exe -m pytest
 
 # Tests et couverture HTML
-..\venv\Scripts\python.exe -m pytest --cov=server --cov-report=term-missing --cov-report=html
+.\venv\Scripts\python.exe -m pytest --cov=. --cov-report=term-missing --cov-report=html
 
 # Qualité PEP 8
-..\venv\Scripts\python.exe -m flake8 --exclude=venv .
+.\venv\Scripts\python.exe -m flake8 --exclude=venv .
 ```
 
 ## Qualité du code

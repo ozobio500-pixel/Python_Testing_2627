@@ -55,12 +55,25 @@ def test_book_page_blocks_past_competition(
     assert "How many places?" not in body
 
 
-def test_welcome_page_hides_booking_link_for_past_and_sold_out(
-    client, past_competition
+def test_book_page_blocks_sold_out_competition(
+    client, make_url, future_competition
 ):
-    for competition in server.competitions:
-        if not server.is_past(competition):
-            competition["numberOfPlaces"] = "0"
+    future_competition["numberOfPlaces"] = "0"
+
+    response = client.get(
+        book_url(make_url, future_competition["name"], "Simply Lift")
+    )
+    body = response.get_data(as_text=True)
+
+    assert response.status_code == 200
+    assert "Sold out" in body
+    assert "How many places?" not in body
+
+
+def test_welcome_page_hides_booking_link_for_past_and_sold_out(
+    client, make_url, past_competition, future_competition
+):
+    future_competition["numberOfPlaces"] = "0"
 
     response = client.post(
         "/showSummary", data={"email": "john@simplylift.co"}
@@ -69,7 +82,14 @@ def test_welcome_page_hides_booking_link_for_past_and_sold_out(
 
     assert "Competition closed" in body
     assert "Sold out" in body
-    assert "Book Places" not in body
+    assert (
+        f'href="{book_url(make_url, past_competition["name"], "Simply Lift")}"'
+        not in body
+    )
+    assert (
+        f'href="{book_url(make_url, future_competition["name"], "Simply Lift")}"'
+        not in body
+    )
 
 
 def test_purchase_places_updates_points_and_places(
